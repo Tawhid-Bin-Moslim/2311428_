@@ -4344,3 +4344,41 @@ body,
     flex-wrap: wrap;
   }
 }
+
+/* ===== FIXED DESKTOP SIDEBAR LAYOUT ===== */
+
+@media (min-width: 701px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 1200;
+  }
+
+  .sidebar-bottom {
+    flex-shrink: 0;
+  }
+
+  .main-content {
+    margin-left: 250px;
+    height: 100vh;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+/* Keep mobile drawer behavior unchanged */
+@media (max-width: 700px) {
+  .main-content {
+    margin-left: 0;
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+  }
+}
